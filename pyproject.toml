@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coned-services-rest-api-client"
+version = "0.1.0"
+description = "REST API client for querying the Con Edison Hosting Capacity Web Application"
+authors = [{name = "Daniel Mehler"}]
+requires-python = ">=3.7"
+dependencies = ["requests>=2.25.0"]
+
+[project.optional-dependencies]
+dev = ["coverage>=5.0.0", "black>=22.0.0"]
