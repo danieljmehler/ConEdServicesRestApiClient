@@ -175,7 +175,7 @@ class ConEdServicesRestApiClient:
         self,
         query_url: str,
         data: Optional[List] = None,
-        resultRecordCount: int = 100,
+        resultRecordCount: int = 1000,
         resultOffset: int = 0,
     ) -> List[Dict]:
         """Query layer data with pagination support.
