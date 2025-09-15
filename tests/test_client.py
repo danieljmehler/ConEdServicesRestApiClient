@@ -25,6 +25,7 @@ class TestConEdServicesRestApiClient(unittest.TestCase):
                 {"name": "TestService2", "url": "http://test2.com"},
             ]
         }
+        mock_response.raise_for_status.return_value = None
         mock_get.return_value = mock_response
 
         # Test first call
@@ -32,7 +33,7 @@ class TestConEdServicesRestApiClient(unittest.TestCase):
 
         self.assertEqual(len(services), 2)
         self.assertEqual(services[0]["name"], "TestService1")
-        mock_get.assert_called_once_with(self.client.get_services_url)
+        mock_get.assert_called_once_with(self.client.get_services_url, timeout=30)
 
         # Test cached call
         services_cached = self.client.get_services()
